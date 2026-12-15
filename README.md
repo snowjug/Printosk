@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="MIMO — self-service cloud printing for campuses" width="100%">
+<img src="docs/assets/banner.svg" alt="Printosk — self-service cloud printing" width="100%">
 
 <br>
 
@@ -49,7 +49,7 @@ A cloud-connected kiosk platform — from React front-ends and a serverless back
 
 ## ✨ Overview
 
-**MIMO** (project codename **Printosk**) is a self-service printing network for campuses. A student uploads a document from any phone, pays with UPI and receives a **4-digit pickup code**. At a MIMO kiosk they type the code and the document prints — no USB drive, no queue, no shopkeeper, and the files are deleted right after printing.
+**Printosk** is a self-service cloud printing platform. A student uploads a document from any phone, pays with UPI and receives a **4-digit pickup code**. At a kiosk they type the code and the document prints — no USB drive, no queue, no shopkeeper, and the files are deleted right after printing.
 
 > *Built by students, for students.* Live at **REVA University, Bengaluru**, with three machines on campus and a stack that carries every print from a phone screen to a sheet of paper without a human in the loop.
 
@@ -75,7 +75,7 @@ Every machine is an **Android tablet** running the kiosk UI plus a **Raspberry P
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/01-landing-hero.png" alt="MIMO landing page: 'Print. Made simple.' with the kiosk and live pickup-code, UPI-payment and print-ready chips" width="100%"></td>
+    <td align="center"><img src="docs/screenshots/01-landing-hero.png" alt="Printosk landing page: 'Print. Made simple.' with the kiosk and live pickup-code, UPI-payment and print-ready chips" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><b>Print. Made simple.</b> — the landing page hero: sign in, start printing or find a kiosk. The floating chips preview the real flow: pickup code → UPI payment → print ready.</td>
@@ -169,7 +169,7 @@ sequenceDiagram
 
 ## 🏗️ Architecture
 
-MIMO is a **serverless core with a physical edge**. Static front-ends on Vercel talk to a single Express API on Firebase; Firestore is the one source of truth; and a Raspberry Pi in every kiosk watches Firestore and drives the printers.
+Printosk is a **serverless core with a physical edge**. Static front-ends on Vercel talk to a single Express API on Firebase; Firestore is the one source of truth; and a Raspberry Pi in every kiosk watches Firestore and drives the printers.
 
 > 📚 **Deep dives:** [`architecture.md`](architecture.md) · [`design.md`](design.md) · [`docs/`](docs/) — and most folders have their own README.
 
@@ -444,7 +444,7 @@ erDiagram
 - Upload PDF, Word, PowerPoint, Excel, photos and text; Office files become PDFs server-side
 - **Scan paper in the browser** (OpenCV auto-capture → A4 PDF), write a note in the built-in text editor, or order graph paper and blank A4
 - Colour or B&W · one or both sides · copies · portrait or landscape · page ranges per file · multi-photo layouts
-- Live price with coupons and **MIMO coins** (1 coin = ₹0.50)
+- Live price with coupons and **coins** (1 coin = ₹0.50)
 - *Find a kiosk*: live availability, distance from you, walking directions, outage banners
 - Order from **WhatsApp** (Flows) or the **Telegram** bot and Mini App
 
@@ -497,7 +497,7 @@ erDiagram
 
 - Prices are computed **server-side** from an admin-editable settings document — never trusted from the client
 - Cashfree checkout (UPI, cards, net banking) with server-to-server verification and a signed, idempotent webhook
-- Coupons, MIMO coins, and free orders that skip the gateway entirely
+- Coupons, coins, and free orders that skip the gateway entirely
 - **Automatic refunds** when a print fails or times out — one refund per order
 - Settlement sync and reconciliation for finance
 
@@ -739,7 +739,7 @@ flowchart LR
 - [ ] Roll Edge Guardian out to the real kiosks, one machine at a time
 - [ ] Per-user staff accounts with fine-grained permissions
 - [ ] BigQuery export for long-term analytics
-- [ ] More campuses — *"Guess the next MIMO"*
+- [ ] More campuses — the landing page already lets students vote for the next location
 - [ ] Beyond printing: more everyday campus services
 
 ## 🤝 Contributing

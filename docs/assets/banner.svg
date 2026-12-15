@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="450" viewBox="0 0 1280 450" role="img" aria-labelledby="t d">
-  <title id="t">MIMO — self-service cloud printing for campuses</title>
+  <title id="t">Printosk — self-service cloud printing</title>
   <desc id="d">Upload on your phone, pay with UPI, type a 4-digit pickup code at the kiosk and collect your printout.</desc>
 
   <defs>
@@ -42,10 +42,10 @@
     <ellipse cx="120" cy="450" rx="360" ry="170" fill="url(#glow2)"/>
 
     <!-- title block -->
-    <text x="86" y="88" font-size="20" font-weight="700" letter-spacing="9" fill="#e8873f">PRINTOSK</text>
-    <text x="78" y="218" font-size="156" font-weight="800" letter-spacing="2" textLength="490" lengthAdjust="spacingAndGlyphs" fill="url(#word)">MIMO</text>
-    <text x="86" y="268" font-size="30" font-weight="500" textLength="556" lengthAdjust="spacingAndGlyphs" fill="#f5f5f7">Self-service cloud printing for campuses.</text>
-    <text x="86" y="304" font-size="20" textLength="474" lengthAdjust="spacingAndGlyphs" fill="#8e8e93">Upload  ·  Pay  ·  Type a 4-digit code  ·  Collect your prints</text>
+    <!-- wordmark: the only brand name on the banner -->
+    <text x="76" y="200" font-size="148" font-weight="800" textLength="620" lengthAdjust="spacingAndGlyphs" fill="url(#word)">Printosk</text>
+    <text x="86" y="246" font-size="30" font-weight="500" fill="#f5f5f7">Self-service cloud printing.</text>
+    <text x="86" y="282" font-size="20" textLength="474" lengthAdjust="spacingAndGlyphs" fill="#8e8e93">Upload  ·  Pay  ·  Type a 4-digit code  ·  Collect your prints</text>
 
     <!-- pickup code -->
     <g>
