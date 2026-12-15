@@ -171,6 +171,8 @@ sequenceDiagram
 
 MIMO is a **serverless core with a physical edge**. Static front-ends on Vercel talk to a single Express API on Firebase; Firestore is the one source of truth; and a Raspberry Pi in every kiosk watches Firestore and drives the printers.
 
+> 📚 **Deep dives:** [`architecture.md`](architecture.md) · [`design.md`](design.md) · [`docs/`](docs/) — and most folders have their own README.
+
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 40, "padding": 8}}}%%
 flowchart TB
@@ -561,7 +563,9 @@ Printosk/
 ├── scripts/                        Pi operations tooling (SSH, deploy, diagnostics) and test fixtures
 ├── firebase/                       Firestore and Storage rules, indexes
 ├── docs/                           Architecture notes, schema design, deployment guides
+├── architecture.md · design.md     Long-form system architecture and design conventions
 ├── .github/                        CI/CD workflows, deployment gate, secret scanner
+├── .claude/ · graphify-out/        AI-assistant skills and the generated code knowledge graph
 └── firebase.json · .firebaserc     Firebase wiring
 ```
 
@@ -573,7 +577,10 @@ Printosk/
 
 **Prerequisites** — Git · Node.js 22 (20 also builds the front-ends) and npm · *optional:* Firebase CLI (`npm i -g firebase-tools`) and a JDK for the Firestore emulator · Python 3.9+ for the Pi tools.
 
-Run everything below from the root of the MIMO source tree — the folder that contains `functions/`, `mimo-website/` and `pi_scripts/`.
+```bash
+git clone https://github.com/snowjug/Printosk.git
+cd Printosk
+```
 
 | I want to work on… | Run | Opens |
 |---|---|---|

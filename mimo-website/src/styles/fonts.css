@@ -1,0 +1,11 @@
+@import '@fontsource-variable/geist';
+
+/* Lovelo is the MIMO wordmark face. Used for the logo only. */
+@font-face {
+  font-family: 'Lovelo';
+  src: url('/lovelo_black-webfont.woff2') format('woff2'),
+       url('/lovelo_black-webfont.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,280 @@
+/* MIMO 3.0 bottom aura (OakAura.tsx). Fixed to the kiosk stage (the stage is CSS-transformed, so `fixed` is
+   relative to it). Colour clouds are static radial gradients (painted once); only transform and opacity move. */
+.ok-aura {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38%;
+  z-index: 1001; /* above the screens and the screensaver, so the glow also lives on the screensaver */
+  pointer-events: none;
+  overflow: hidden;
+}
+.ok-aura-mood {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ok-aura-mood.is-on { opacity: 1; animation: ok-aura-breathe 3.4s ease-in-out infinite; }
+.ok-aura-mood:not(.is-on) * { animation-play-state: paused !important; }
+
+.ok-aura-cloud {
+  position: absolute;
+  bottom: -62%;
+  width: 62%;
+  height: 120%;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+.ok-aura-cloud--a { left: -14%; animation: ok-aura-drift-a 4.6s ease-in-out infinite alternate; }
+.ok-aura-cloud--b { left: 22%; animation: ok-aura-drift-b 5.8s ease-in-out infinite alternate; }
+.ok-aura-cloud--c { left: 56%; animation: ok-aura-drift-c 6.9s ease-in-out infinite alternate; }
+
+/* The light line on the very bottom edge: a wide gradient strip sliding sideways (Gemini edge light). */
+.ok-aura-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  overflow: hidden;
+  opacity: 1;
+}
+/* bright shimmer running across the light line */
+.ok-aura-edge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 22%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  animation: ok-aura-shine 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.ok-aura-edge i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -100%;
+  width: 300%;
+  animation: ok-aura-flow 3.5s linear infinite;
+}
+
+/* calm: apricot / cream / sage */
+.ok-aura--calm .ok-aura-cloud--a { background: radial-gradient(closest-side, rgba(244, 167, 116, 0.75), rgba(244, 167, 116, 0)); }
+.ok-aura--calm .ok-aura-cloud--b { background: radial-gradient(closest-side, rgba(255, 226, 180, 0.8), rgba(255, 233, 196, 0)); }
+.ok-aura--calm .ok-aura-cloud--c { background: radial-gradient(closest-side, rgba(147, 175, 160, 0.68), rgba(147, 163, 154, 0)); }
+.ok-aura--calm .ok-aura-edge i { background: linear-gradient(90deg, #F4A774, #FFE7C2, #93A39A, #F9C29C, #F4A774, #FFE7C2, #93A39A); }
+
+/* print: warm gold */
+.ok-aura--print .ok-aura-cloud--a { background: radial-gradient(closest-side, rgba(255, 196, 92, 0.6), rgba(255, 196, 92, 0)); }
+.ok-aura--print .ok-aura-cloud--b { background: radial-gradient(closest-side, rgba(255, 236, 190, 0.65), rgba(255, 236, 190, 0)); }
+.ok-aura--print .ok-aura-cloud--c { background: radial-gradient(closest-side, rgba(244, 150, 90, 0.5), rgba(244, 150, 90, 0)); }
+.ok-aura--print .ok-aura-edge i { background: linear-gradient(90deg, #FFC45C, #FFF1CF, #F4965A, #FFD98A, #FFC45C, #FFF1CF, #F4965A); animation-duration: 2.6s; }
+
+/* success: sage green / mint */
+.ok-aura--success .ok-aura-cloud--a { background: radial-gradient(closest-side, rgba(110, 190, 140, 0.6), rgba(110, 190, 140, 0)); }
+.ok-aura--success .ok-aura-cloud--b { background: radial-gradient(closest-side, rgba(200, 240, 210, 0.65), rgba(200, 240, 210, 0)); }
+.ok-aura--success .ok-aura-cloud--c { background: radial-gradient(closest-side, rgba(147, 200, 170, 0.55), rgba(147, 200, 170, 0)); }
+.ok-aura--success .ok-aura-edge i { background: linear-gradient(90deg, #5FB98A, #D7F5DF, #93C8AA, #A8E0BC, #5FB98A, #D7F5DF, #93C8AA); }
+
+/* error: warm red / coral */
+.ok-aura--error .ok-aura-cloud--a { background: radial-gradient(closest-side, rgba(226, 92, 80, 0.55), rgba(226, 92, 80, 0)); }
+.ok-aura--error .ok-aura-cloud--b { background: radial-gradient(closest-side, rgba(255, 196, 178, 0.6), rgba(255, 196, 178, 0)); }
+.ok-aura--error .ok-aura-cloud--c { background: radial-gradient(closest-side, rgba(240, 130, 100, 0.5), rgba(240, 130, 100, 0)); }
+.ok-aura--error .ok-aura-edge i { background: linear-gradient(90deg, #E25C50, #FFD2C4, #F08264, #FFB4A0, #E25C50, #FFD2C4, #F08264); animation-duration: 2.2s; }
+
+@keyframes ok-aura-drift-a { 0% { transform: translate3d(-6%, 10%, 0) scale(0.92); opacity: 0.6; } 100% { transform: translate3d(42%, -10%, 0) scale(1.22); opacity: 1; } }
+@keyframes ok-aura-drift-b { 0% { transform: translate3d(24%, -6%, 0) scale(1.15); opacity: 1; } 100% { transform: translate3d(-30%, 10%, 0) scale(0.9); opacity: 0.6; } }
+@keyframes ok-aura-drift-c { 0% { transform: translate3d(-34%, 8%, 0) scale(0.95); opacity: 0.7; } 100% { transform: translate3d(20%, -12%, 0) scale(1.2); opacity: 1; } }
+@keyframes ok-aura-breathe { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
+@keyframes ok-aura-shine { 0% { transform: translate3d(-110%, 0, 0); } 100% { transform: translate3d(560%, 0, 0); } }
+@keyframes ok-aura-flow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(33.333%, 0, 0); } }
+
+/* Correct / wrong code on the code-entry slots (Mimo3CodeEntry: .ok-slots.is-ok / .is-bad). */
+.ok-slots.is-ok .ok-slot,
+.ok-slots.is-bad .ok-slot { position: relative; }
+.ok-slots.is-ok .ok-slot::after,
+.ok-slots.is-bad .ok-slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+.ok-slots.is-ok .ok-slot { animation: ok-slot-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.ok-slots.is-ok .ok-slot::after {
+  background: linear-gradient(180deg, rgba(150, 215, 170, 0.55), rgba(95, 185, 138, 0.35));
+  box-shadow: inset 0 0 0 3px rgba(95, 185, 138, 0.9);
+  animation: ok-slot-glow 0.5s ease-out both;
+}
+.ok-slots.is-ok .ok-slot:nth-child(2), .ok-slots.is-ok .ok-slot:nth-child(2)::after { animation-delay: 0.07s; }
+.ok-slots.is-ok .ok-slot:nth-child(3), .ok-slots.is-ok .ok-slot:nth-child(3)::after { animation-delay: 0.14s; }
+.ok-slots.is-ok .ok-slot:nth-child(4), .ok-slots.is-ok .ok-slot:nth-child(4)::after { animation-delay: 0.21s; }
+.ok-slots.is-bad .ok-slot::after {
+  background: linear-gradient(180deg, rgba(255, 190, 175, 0.6), rgba(226, 92, 80, 0.3));
+  box-shadow: inset 0 0 0 3px rgba(226, 92, 80, 0.9);
+  animation: ok-slot-flash 0.9s ease-out both;
+}
+.ok-code-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-weight: 700;
+  animation: ok-slot-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.2s;
+}
+@keyframes ok-slot-pop { 0% { transform: scale(1); } 45% { transform: scale(1.07) translate3d(0, -6px, 0); } 100% { transform: scale(1); } }
+@keyframes ok-slot-glow { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ok-slot-flash { 0% { opacity: 0; } 18% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ok-slots .ok-slot, .ok-slots .ok-slot::after, .ok-code-ok { animation: none !important; }
+  .ok-slots.is-ok .ok-slot::after { opacity: 1; }
+}
+
+/* ================================= CLEAN GLOW (2026-12-04) =================================
+   Replaces the colour clouds with something calmer: a very faint wash of the mood colour rising from the bottom
+   edge, and a thin light line whose colours flow slowly sideways with a soft shimmer (Gemini / Apple-style edge
+   light). Same moods and cross-fade as above. */
+.ok-aura { height: 22%; }
+.ok-aura-cloud { display: none; }
+.ok-aura-mood::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--aura-wash) 0%, rgba(255, 255, 255, 0) 100%);
+  animation: ok-aura-wash 4.8s ease-in-out infinite;
+}
+.ok-aura-mood.is-on { animation: none; }
+.ok-aura--calm    { --aura-wash: rgba(244, 167, 116, 0.16); }
+.ok-aura--print   { --aura-wash: rgba(255, 190, 92, 0.18); }
+.ok-aura--success { --aura-wash: rgba(95, 185, 138, 0.18); }
+.ok-aura--error   { --aura-wash: rgba(226, 92, 80, 0.16); }
+.ok-aura-edge { height: 4px; opacity: 0.9; }
+.ok-aura-edge i { animation-duration: 7s; }
+.ok-aura--print .ok-aura-edge i, .ok-aura--error .ok-aura-edge i { animation-duration: 4s; }
+.ok-aura-edge::after { width: 16%; animation-duration: 4.2s; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); }
+@keyframes ok-aura-wash { 0%, 100% { opacity: 0.65; transform: translate3d(0, 6%, 0); } 50% { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+/* ================================= MULTI-COLOUR GLOW (2026-12-04) =================================
+   Gemini-style: blue, violet, pink and orange flowing slowly sideways in the edge line and in a soft wash that
+   fades upward (mask, painted once; only transform/opacity animate). Success stays green, errors stay red. */
+.ok-aura { height: 26%; }
+.ok-aura--calm, .ok-aura--print { --aura-wash: transparent; }
+.ok-aura--calm::after, .ok-aura--print::after {
+  content: '';
+  position: absolute;
+  left: -100%;
+  bottom: 0;
+  width: 300%;
+  height: 100%;
+  background: linear-gradient(90deg, #4C8DF6, #9B72F2, #E86FA8, #F5A25D, #4C8DF6, #9B72F2, #E86FA8, #F5A25D, #4C8DF6);
+  -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0) 100%);
+  animation: ok-aura-flow 9s linear infinite, ok-aura-wash 4.8s ease-in-out infinite;
+}
+.ok-aura--print::after { animation-duration: 4.5s, 3s; }
+.ok-aura--calm .ok-aura-edge i, .ok-aura--print .ok-aura-edge i {
+  background: linear-gradient(90deg, #4C8DF6, #9B72F2, #E86FA8, #F5A25D, #4C8DF6, #9B72F2, #E86FA8, #F5A25D, #4C8DF6);
+}
+.ok-aura-edge { height: 5px; }
+.ok-aura-mood:not(.is-on)::after { animation-play-state: paused; }
+
+/* ================================= STRONGER GLOW (2026-12-04) ================================= */
+.ok-aura { height: 32%; }
+.ok-aura--calm::after, .ok-aura--print::after {
+  background: linear-gradient(90deg, #3D7BFF, #8E5CFF, #FF4FA3, #FF9A3D, #3D7BFF, #8E5CFF, #FF4FA3, #FF9A3D, #3D7BFF);
+  -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 22%, rgba(0, 0, 0, 0.12) 55%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 22%, rgba(0, 0, 0, 0.12) 55%, rgba(0, 0, 0, 0) 100%);
+}
+.ok-aura--success::before { --aura-wash: rgba(60, 200, 120, 0.42); }
+.ok-aura--error::before { --aura-wash: rgba(240, 70, 60, 0.38); }
+.ok-aura--success { --aura-wash: rgba(60, 200, 120, 0.42); }
+.ok-aura--error { --aura-wash: rgba(240, 70, 60, 0.38); }
+/* lit edge: bright core line + a soft halo band above it */
+.ok-aura-edge { height: 7px; }
+.ok-aura-edge::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.35);
+}
+.ok-aura-mood .ok-aura-halo { display: none; }
+.ok-aura--calm .ok-aura-edge i, .ok-aura--print .ok-aura-edge i {
+  background: linear-gradient(90deg, #3D7BFF, #8E5CFF, #FF4FA3, #FF9A3D, #3D7BFF, #8E5CFF, #FF4FA3, #FF9A3D, #3D7BFF);
+  box-shadow: 0 -10px 24px 6px rgba(142, 92, 255, 0.45);
+}
+/* BIG glow: rises about half way up the screen, brighter at the bottom. */
+.ok-aura { height: 48%; }
+.ok-aura--calm::after, .ok-aura--print::after {
+  -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 18%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 18%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0) 100%);
+}
+.ok-aura-edge { height: 10px; }
+.ok-aura--calm .ok-aura-edge i, .ok-aura--print .ok-aura-edge i { box-shadow: 0 -18px 48px 14px rgba(142, 92, 255, 0.55); }
+/* No edge line: only the moving gradient glow. */
+.ok-aura-edge { display: none !important; }
+
+/* ================================= LIQUID WAVES (2026-12-04) =================================
+   Three layered sine waves sliding sideways at different speeds, with a slow rise and fall: a liquid surface
+   along the bottom, coloured like the glow. Only transforms animate. */
+.ok-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26%;
+  overflow: hidden;
+  animation: ok-wave-bob 5.5s ease-in-out infinite;
+}
+.ok-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+.ok-wave--a { opacity: 0.22; height: 100%; animation: ok-wave-slide 14s linear infinite; }
+.ok-wave--b { opacity: 0.32; height: 78%; animation: ok-wave-slide-r 10s linear infinite; }
+.ok-wave--c { opacity: 0.5; height: 55%; animation: ok-wave-slide 7s linear infinite; }
+.ok-aura--print .ok-wave--a { animation-duration: 8s; }
+.ok-aura--print .ok-wave--b { animation-duration: 6s; }
+.ok-aura--print .ok-wave--c { animation-duration: 4s; }
+.ok-aura-mood:not(.is-on) .ok-waves,
+.ok-aura-mood:not(.is-on) .ok-wave { animation-play-state: paused; }
+@keyframes ok-wave-slide { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes ok-wave-slide-r { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes ok-wave-bob { 0%, 100% { transform: translate3d(0, 6%, 0); } 50% { transform: translate3d(0, -4%, 0); } }
+
+/* ================================= WARM GOLD SUCCESS (2026-12-04) =================================
+   No green anywhere: a correct code and a finished print glow warm gold. */
+.ok-aura--success, .ok-aura--success::before { --aura-wash: rgba(245, 170, 60, 0.45); }
+.ok-aura--success::after {
+  content: '';
+  position: absolute;
+  left: -100%;
+  bottom: 0;
+  width: 300%;
+  height: 100%;
+  background: linear-gradient(90deg, #F2A93B, #FFD27A, #E8913A, #FFC861, #F2A93B, #FFD27A, #E8913A, #FFC861, #F2A93B);
+  -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 18%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 18%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0) 100%);
+  animation: ok-aura-flow 6s linear infinite, ok-aura-wash 3.6s ease-in-out infinite;
+}
+.ok-slots.is-ok .ok-slot::after {
+  background: linear-gradient(180deg, rgba(255, 214, 130, 0.6), rgba(242, 169, 59, 0.35));
+  box-shadow: inset 0 0 0 3px rgba(226, 150, 40, 0.9);
+}
+.ok-code-ok { color: var(--ink); }
+/* Keypad screen: keep the glow low so it never washes over the keys. */
+.ok-aura.ok-aura--low { height: 14%; }
+.ok-aura--low .ok-waves { height: 60%; }
+.ok-aura { transition: height 0.6s ease; }
+.ok-aura.ok-aura--mid { height: 30%; }

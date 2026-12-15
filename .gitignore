@@ -1,0 +1,42 @@
+node_modules/
+dist/
+build/
+*.zip
+brag-output/
+
+node_modules/
+dist/
+build/
+*.zip
+
+# Environment files (contain secrets — never commit)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Sensitive credential files
+**/serviceAccountKey.json
+serviceAccountKey.json
+SENSITIVE_ENV_VARIABLES.md
+**/private.md
+# Pi tools: real hosts/credentials
+scripts/pi-ops/pi-hosts.env
+
+# Python / Vite generated
+__pycache__/
+*.pyc
+.vite/
+coverage/
+
+# Claude Code: personal local settings and other agent-session worktrees
+.claude/settings.local.json
+.claude/worktrees/
+
+# Gradle build cache
+.gradle/
+**/.gradle/
+
+brag-output-*/
+.DS_Store
+**/.DS_Store

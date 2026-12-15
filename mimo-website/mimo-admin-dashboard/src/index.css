@@ -1,0 +1,417 @@
+@import '@fontsource-variable/geist';
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Lovelo';
+  src: url('/lovelo_black-webfont.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+/*
+ * MIMO palette, shared with the customer app.
+ * The pages use Tailwind's slate/indigo/violet/purple/blue scales directly, so those scales are
+ * remapped here: slate becomes the MIMO cool neutrals and every blue-violet hue becomes the MIMO
+ * navy ramp. One accent across Admin and Finance without touching page logic.
+ */
+@theme {
+  /* Softer display weights: pages use font-black/extrabold for numbers and titles. */
+  --font-weight-black: 650;
+  --font-weight-extrabold: 600;
+
+  --font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --color-slate-50: #f3f4f6;
+  --color-slate-100: #eef0f3;
+  --color-slate-200: #e4e7eb;
+  --color-slate-300: #cfd3d9;
+  --color-slate-400: #8d929b;
+  --color-slate-500: #6b7079;
+  --color-slate-600: #4d525c;
+  --color-slate-700: #363a42;
+  --color-slate-800: #212227;
+  --color-slate-900: #17181c;
+  --color-slate-950: #0c0d10;
+
+  --color-indigo-50: #eef3f9;
+  --color-indigo-100: #dfe8f3;
+  --color-indigo-200: #bfd1e7;
+  --color-indigo-300: #93b2d6;
+  --color-indigo-400: #6a95c8;
+  --color-indigo-500: #3b74ba;
+  --color-indigo-600: #0a4786;
+  --color-indigo-700: #093765;
+  --color-indigo-800: #072b50;
+  --color-indigo-900: #062a4e;
+  --color-indigo-950: #041a31;
+
+  --color-violet-50: var(--color-indigo-50);
+  --color-violet-100: var(--color-indigo-100);
+  --color-violet-200: var(--color-indigo-200);
+  --color-violet-300: var(--color-indigo-300);
+  --color-violet-400: var(--color-indigo-400);
+  --color-violet-500: var(--color-indigo-500);
+  --color-violet-600: var(--color-indigo-600);
+  --color-violet-700: var(--color-indigo-700);
+  --color-violet-800: var(--color-indigo-800);
+  --color-violet-900: var(--color-indigo-900);
+  --color-violet-950: var(--color-indigo-950);
+
+  --color-purple-50: var(--color-indigo-50);
+  --color-purple-100: var(--color-indigo-100);
+  --color-purple-200: var(--color-indigo-200);
+  --color-purple-300: var(--color-indigo-300);
+  --color-purple-400: var(--color-indigo-400);
+  --color-purple-500: var(--color-indigo-500);
+  --color-purple-600: var(--color-indigo-600);
+  --color-purple-700: var(--color-indigo-700);
+  --color-purple-800: var(--color-indigo-800);
+  --color-purple-900: var(--color-indigo-900);
+  --color-purple-950: var(--color-indigo-950);
+
+  --color-blue-50: var(--color-indigo-50);
+  --color-blue-100: var(--color-indigo-100);
+  --color-blue-200: var(--color-indigo-200);
+  --color-blue-300: var(--color-indigo-300);
+  --color-blue-400: var(--color-indigo-400);
+  --color-blue-500: var(--color-indigo-500);
+  --color-blue-600: var(--color-indigo-600);
+  --color-blue-700: var(--color-indigo-700);
+  --color-blue-800: var(--color-indigo-800);
+  --color-blue-900: var(--color-indigo-900);
+  --color-blue-950: var(--color-indigo-950);
+}
+
+/* Tailwind v4 changed the default border colour from gray-200 to currentColor, so a bare `border`
+   rendered black. Restore the v3 default (layered, so explicit border-* utilities still win). */
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--color-slate-200, currentColor);
+  }
+}
+
+/* ── DESIGN TOKENS & APPLICATION SHELL VARIABLES ──────────────────────── */
+:root {
+  --sidebar-width:           260px;
+  --sidebar-collapsed-width: 76px;
+  --topbar-height:           64px;
+
+  --primary:        #093765;
+  --primary-hover:  #062a4e;
+  --primary-light:  #e7eef7;
+  --primary-border: #bfd1e7;
+  --primary-muted:  #6a95c8;
+
+  --bg:         #f3f4f6;
+  --surface:    #ffffff;
+  --surface-2:  #eef0f3;
+  --border:     #e4e7eb;
+  --border-2:   #cbd5e1;
+
+  --text-1: #111318;
+  --text-2: #4d525c;
+  --text-3: #6b7079;
+
+  --green:        #10b981;
+  --green-bg:     #f0fdf4;
+  --green-border: #bbf7d0;
+  --green-text:   #166534;
+
+  --amber:        #f59e0b;
+  --amber-bg:     #fffbeb;
+  --amber-border: #fde68a;
+  --amber-text:   #92400e;
+
+  --red:        #ef4444;
+  --red-bg:     #fef2f2;
+  --red-border: #fecaca;
+  --red-text:   #991b1b;
+
+  --blue:        #3b82f6;
+  --blue-bg:     #eff6ff;
+  --blue-border: #bfdbfe;
+  --blue-text:   #1e40af;
+
+  --radius:    14px;
+  --radius-lg: 20px;
+}
+
+.dark {
+  --bg:         #0c0d10;
+  --surface:    #17181c;
+  --surface-2:  #212227;
+  --border:     #212227;
+  --border-2:   #363a42;
+
+  --text-1: #f2f3f5;
+  --text-2: #b1b5bd;
+  --text-3: #8d929b;
+
+  --primary:        #3b74ba;
+  --primary-light:  rgba(90,145,214,0.16);
+  --primary-border: #2f62a1;
+
+  --green-bg:    #052e16;
+  --green-border:#14532d;
+  --green-text:  #86efac;
+
+  --amber-bg:    #2d1900;
+  --amber-border:#78350f;
+  --amber-text:  #fcd34d;
+
+  --red-bg:    #2d0a0a;
+  --red-border:#7f1d1d;
+  --red-text:  #fca5a5;
+
+  --blue-bg:    #172554;
+  --blue-border:#1e3a8a;
+  --blue-text:  #93c5fd;
+}
+
+/* ── RESET ─────────────────────────────────────────────────────────────────── */
+/* Tailwind's preflight (in @layer base) already resets margins/padding. An UNLAYERED
+   `margin: 0; padding: 0` here beats every Tailwind spacing utility (px-*, py-*, mx-auto,
+   gap-*, mb-* …) and collapses the whole UI, so only box-sizing is set. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 15px; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+
+/* 16px inputs stop iOS Safari zooming on focus. */
+input, select, textarea { font-size: 16px; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── SCROLLBAR ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--border-2); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* ── FOCUS ─────────────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── ANIMATIONS ────────────────────────────────────────────────────────────── */
+@keyframes spin   { to { transform: rotate(360deg); } }
+@keyframes pulse  { 0%,100%{opacity:1} 50%{opacity:.4} }
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastIn {
+  from { opacity:0; transform: translateX(100%) scale(.96); }
+  to   { opacity:1; transform: translateX(0)   scale(1);   }
+}
+@keyframes toastOut {
+  from { opacity:1; transform: translateX(0) scale(1); max-height: 120px; margin-bottom: 8px; }
+  to   { opacity:0; transform: translateX(100%) scale(.96); max-height: 0; margin-bottom: 0; }
+}
+
+.animate-fadeIn  { animation: fadeIn .2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slideIn { animation: slideIn .2s ease forwards; }
+
+/* Tactile feedback: a physical-feeling push on tap/click, and a gentle lift on hover for stat/info cards. */
+.press { transition: transform .12s ease; }
+.press:active { transform: scale(.97); }
+.press-lift { transition: transform .15s ease, box-shadow .15s ease; }
+.press-lift:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -8px rgba(0,0,0,.12); }
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, var(--border) 25%, var(--surface-2) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--radius);
+}
+
+/* Toast */
+.toast-enter { animation: toastIn  .3s ease forwards; }
+.toast-exit  { animation: toastOut .3s ease forwards; }
+
+/* ── MOBILE SHEET ──────────────────────────────────────────────────────────── */
+@keyframes sheetIn { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.sheet-in { animation: sheetIn .28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ── STAFF SIGN-IN ENTRANCE (one time; reduced motion collapses it above) ── */
+@keyframes staffIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ruleIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.staff-in { animation: staffIn .6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ledger-rule { animation: ruleIn .9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ── FINANCE DESKTOP SHELL (CSS GRID, DESKTOP ONLY) ───────────────────────────
+   FinanceSidebar/FinanceTopbar are rendered only inside the `hidden lg:flex`
+   desktop branch of FinanceLayout.tsx; the mobile shell never has these class
+   names, so `display: none` here is a second, CSS-only guarantee they never
+   affect the phone layout regardless of stylesheet order. */
+.finance-layout { display: none; }
+@media (min-width: 1024px) {
+  .finance-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: 64px minmax(0, 1fr);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: #f8fafc;
+  }
+  :where(.dark) .finance-layout {
+    background-color: #0c0d10;
+  }
+  .finance-sidebar {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    width: 260px;
+    min-width: 260px;
+    max-width: 260px;
+    height: 100vh;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    z-index: 30;
+  }
+  :where(.dark) .finance-sidebar {
+    background-color: #121318;
+    border-right: 1px solid #1e2029;
+  }
+  .finance-topbar {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    height: 64px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    z-index: 20;
+  }
+  :where(.dark) .finance-topbar {
+    background-color: #121318;
+    border-bottom: 1px solid #1e2029;
+  }
+  .finance-main {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px 32px;
+    background-color: #f8fafc;
+  }
+  :where(.dark) .finance-main {
+    background-color: #0c0d10;
+    color: #f1f5f9;
+  }
+  :where(.dark) .finance-main .bg-white:not([data-keep-light]) {
+    background-color: #161821;
+  }
+  :where(.dark) .finance-main .bg-\[\#F3F4F6\],
+  :where(.dark) .finance-main .bg-slate-50 {
+    background-color: #1d202c;
+  }
+  :where(.dark) .finance-main .bg-\[\#FAFAFB\] {
+    background-color: #161821;
+  }
+  :where(.dark) .finance-main .border-\[\#E4E7EB\],
+  :where(.dark) .finance-main .border-slate-200,
+  :where(.dark) .finance-main .border-slate-100 {
+    border-color: #232635;
+  }
+  :where(.dark) .finance-main .text-\[\#111318\],
+  :where(.dark) .finance-main .text-slate-900,
+  :where(.dark) .finance-main .text-slate-800 {
+    color: #f8fafc;
+  }
+  :where(.dark) .finance-main .text-slate-700,
+  :where(.dark) .finance-main .text-slate-600 {
+    color: #94a3b8;
+  }
+  :where(.dark) .finance-main table thead {
+    background-color: #1c1f2b;
+    color: #94a3b8;
+  }
+  :where(.dark) .finance-main table tbody tr:hover {
+    background-color: rgba(35, 38, 53, 0.5);
+  }
+  /* Comprehensive dark mode adaptation for colored badge pastels */
+  :where(.dark) .finance-main .bg-emerald-50,
+  :where(.dark) .finance-main .bg-emerald-100,
+  :where(.dark) .finance-main .bg-green-50,
+  :where(.dark) .finance-main .bg-green-100 {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #34d399 !important;
+    border-color: rgba(16, 185, 129, 0.25) !important;
+  }
+  :where(.dark) .finance-main .bg-amber-50,
+  :where(.dark) .finance-main .bg-amber-100,
+  :where(.dark) .finance-main .bg-yellow-50,
+  :where(.dark) .finance-main .bg-yellow-100,
+  :where(.dark) .finance-main .bg-orange-50,
+  :where(.dark) .finance-main .bg-orange-100 {
+    background-color: rgba(245, 158, 11, 0.15) !important;
+    color: #fbbf24 !important;
+    border-color: rgba(245, 158, 11, 0.25) !important;
+  }
+  :where(.dark) .finance-main .bg-rose-50,
+  :where(.dark) .finance-main .bg-rose-100,
+  :where(.dark) .finance-main .bg-red-50,
+  :where(.dark) .finance-main .bg-red-100 {
+    background-color: rgba(244, 63, 94, 0.15) !important;
+    color: #fb7185 !important;
+    border-color: rgba(244, 63, 94, 0.25) !important;
+  }
+  :where(.dark) .finance-main .bg-sky-50,
+  :where(.dark) .finance-main .bg-sky-100,
+  :where(.dark) .finance-main .bg-cyan-50,
+  :where(.dark) .finance-main .bg-cyan-100,
+  :where(.dark) .finance-main .bg-blue-50,
+  :where(.dark) .finance-main .bg-blue-100,
+  :where(.dark) .finance-main .bg-teal-50,
+  :where(.dark) .finance-main .bg-teal-100 {
+    background-color: rgba(14, 165, 233, 0.15) !important;
+    color: #38bdf8 !important;
+    border-color: rgba(14, 165, 233, 0.25) !important;
+  }
+  :where(.dark) .finance-main .bg-purple-50,
+  :where(.dark) .finance-main .bg-purple-100,
+  :where(.dark) .finance-main .bg-indigo-50,
+  :where(.dark) .finance-main .bg-indigo-100,
+  :where(.dark) .finance-main .bg-violet-50,
+  :where(.dark) .finance-main .bg-violet-100,
+  :where(.dark) .finance-main .bg-pink-50,
+  :where(.dark) .finance-main .bg-pink-100 {
+    background-color: rgba(99, 102, 241, 0.15) !important;
+    color: #a5b4fc !important;
+    border-color: rgba(99, 102, 241, 0.25) !important;
+  }
+}
+
