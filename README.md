@@ -564,7 +564,7 @@ Printosk/
 ├── firebase/                       Firestore and Storage rules, indexes
 ├── docs/                           Architecture notes, schema design, deployment guides
 ├── architecture.md · design.md     Long-form system architecture and design conventions
-├── .github/                        CI/CD workflows, deployment gate, secret scanner
+├── .github/                        CI/CD workflows, deployment gate, secret scanner (see WORKFLOWS.md)
 ├── .claude/ · graphify-out/        AI-assistant skills and the generated code knowledge graph
 └── firebase.json · .firebaserc     Firebase wiring
 ```
