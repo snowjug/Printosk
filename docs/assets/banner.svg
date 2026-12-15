@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="450" viewBox="0 0 1280 450" role="img" aria-labelledby="t d">
+  <title id="t">MIMO — self-service cloud printing for campuses</title>
+  <desc id="d">Upload on your phone, pay with UPI, type a 4-digit pickup code at the kiosk and collect your printout.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#18181b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e8873f" stop-opacity="0.50"/>
+      <stop offset="0.55" stop-color="#b25a1e" stop-opacity="0.17"/>
+      <stop offset="1" stop-color="#b25a1e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b25a1e" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#b25a1e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c7c7cc"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b25a1e" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#e8873f"/>
+      <stop offset="1" stop-color="#b25a1e" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <clipPath id="card"><rect width="1280" height="450" rx="26"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#card)" font-family="Geist, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+    <!-- backdrop -->
+    <rect width="1280" height="450" fill="url(#bg)"/>
+    <rect width="1280" height="450" fill="url(#dots)"/>
+    <ellipse cx="1000" cy="170" rx="430" ry="270" fill="url(#glow)">
+      <animate attributeName="opacity" values="0.85;1;0.85" dur="6s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="120" cy="450" rx="360" ry="170" fill="url(#glow2)"/>
+
+    <!-- title block -->
+    <text x="86" y="88" font-size="20" font-weight="700" letter-spacing="9" fill="#e8873f">PRINTOSK</text>
+    <text x="78" y="218" font-size="156" font-weight="800" letter-spacing="2" textLength="490" lengthAdjust="spacingAndGlyphs" fill="url(#word)">MIMO</text>
+    <text x="86" y="268" font-size="30" font-weight="500" textLength="556" lengthAdjust="spacingAndGlyphs" fill="#f5f5f7">Self-service cloud printing for campuses.</text>
+    <text x="86" y="304" font-size="20" textLength="474" lengthAdjust="spacingAndGlyphs" fill="#8e8e93">Upload  ·  Pay  ·  Type a 4-digit code  ·  Collect your prints</text>
+
+    <!-- pickup code -->
+    <g>
+      <rect x="790" y="96" width="80" height="108" rx="18" fill="#1c1c1e" stroke="#3a3a3c" stroke-width="1.5"/>
+      <rect x="886" y="96" width="80" height="108" rx="18" fill="#1c1c1e" stroke="#3a3a3c" stroke-width="1.5"/>
+      <rect x="982" y="96" width="80" height="108" rx="18" fill="#1c1c1e" stroke="#3a3a3c" stroke-width="1.5"/>
+      <rect x="1078" y="96" width="80" height="108" rx="18" fill="#1c1c1e" stroke="#3a3a3c" stroke-width="1.5"/>
+      <g font-size="64" font-weight="700" fill="#ffffff" text-anchor="middle">
+        <text x="830" y="170">4</text>
+        <text x="926" y="170">8</text>
+        <text x="1022" y="170">2</text>
+        <text x="1118" y="170">1</text>
+      </g>
+      <g fill="#e8873f">
+        <rect x="802" y="214" width="56" height="3.5" rx="1.75" opacity="0.6"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.2s" begin="0s" repeatCount="indefinite"/></rect>
+        <rect x="898" y="214" width="56" height="3.5" rx="1.75" opacity="0.6"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.2s" begin="0.4s" repeatCount="indefinite"/></rect>
+        <rect x="994" y="214" width="56" height="3.5" rx="1.75" opacity="0.6"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.2s" begin="0.8s" repeatCount="indefinite"/></rect>
+        <rect x="1090" y="214" width="56" height="3.5" rx="1.75" opacity="0.6"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.2s" begin="1.2s" repeatCount="indefinite"/></rect>
+      </g>
+      <text x="790" y="256" font-size="15" letter-spacing="3" textLength="300" lengthAdjust="spacingAndGlyphs" fill="#8e8e93">PICKUP CODE  ·  VALID 24 HOURS</text>
+    </g>
+
+    <!-- pipeline: Upload → Pay → Code → Print -->
+    <line x1="150" y1="366" x2="1150" y2="366" stroke="#3a3a3c" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+    <circle r="11" fill="#e8873f" fill-opacity="0.28">
+      <animateMotion dur="6s" repeatCount="indefinite" path="M150,366 H1150"/>
+    </circle>
+    <circle r="4.5" fill="#ffd2a8">
+      <animateMotion dur="6s" repeatCount="indefinite" path="M150,366 H1150"/>
+    </circle>
+
+    <g fill="#1c1c1e" stroke="#b25a1e" stroke-width="2">
+      <circle cx="150" cy="366" r="26"/>
+      <circle cx="483" cy="366" r="26"/>
+      <circle cx="817" cy="366" r="26"/>
+      <circle cx="1150" cy="366" r="26"/>
+    </g>
+    <g fill="none" stroke="#b25a1e" stroke-opacity="0.25" stroke-width="2">
+      <circle cx="150" cy="366" r="35"/>
+      <circle cx="483" cy="366" r="35"/>
+      <circle cx="817" cy="366" r="35"/>
+      <circle cx="1150" cy="366" r="35"/>
+    </g>
+
+    <g fill="none" stroke="#f5f5f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- upload -->
+      <g transform="translate(150 366)"><path d="M0 8 V-10 M-8 -2 L0 -10 L8 -2"/><path d="M-12 14 H12"/></g>
+      <!-- pay (card) -->
+      <g transform="translate(483 366)"><rect x="-13" y="-9" width="26" height="18" rx="3"/><path d="M-13 -3 H13 M-8 4 H-2"/></g>
+      <!-- keypad -->
+      <g transform="translate(817 366)" fill="#f5f5f7" stroke="none">
+        <circle cx="-8" cy="-8" r="2.3"/><circle cx="0" cy="-8" r="2.3"/><circle cx="8" cy="-8" r="2.3"/>
+        <circle cx="-8" cy="0" r="2.3"/><circle cx="0" cy="0" r="2.3"/><circle cx="8" cy="0" r="2.3"/>
+        <circle cx="-8" cy="8" r="2.3"/><circle cx="0" cy="8" r="2.3"/><circle cx="8" cy="8" r="2.3"/>
+      </g>
+      <!-- printer -->
+      <g transform="translate(1150 366)"><path d="M-7 -3 V-12 H7 V-3"/><rect x="-13" y="-3" width="26" height="12" rx="2.5"/><path d="M-7 5 V14 H7 V5"/></g>
+    </g>
+
+    <g font-size="18" fill="#d1d1d6" text-anchor="middle">
+      <text x="150" y="424">Upload</text>
+      <text x="483" y="424">Pay with UPI</text>
+      <text x="817" y="424">Enter the code</text>
+      <text x="1150" y="424">Print</text>
+    </g>
+
+    <!-- finishing line -->
+    <rect x="0" y="446" width="1280" height="4" fill="url(#edge)"/>
+  </g>
+</svg>
